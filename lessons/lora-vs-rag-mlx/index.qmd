@@ -18,8 +18,14 @@ Students can ask the assistant questions such as:
 - Why do we standardise features before training a model?
 
 The goal is not to design the Applied AI 301 course. The goal is to understand
-the difference between **Retrieval-Augmented Generation (RAG)** and
-**Low-Rank Adaptation (LoRA)**.
+the difference between
+**[Retrieval-Augmented Generation (RAG)](https://en.wikipedia.org/wiki/Retrieval-augmented_generation)**
+and
+**[Low-Rank Adaptation (LoRA)](https://en.wikipedia.org/wiki/LoRA_%28machine_learning%29)**.
+
+The links provide short introductions to both concepts. In simple terms, RAG
+lets the chatbot look up information before answering. LoRA teaches the chatbot
+a repeated behaviour without retraining every model weight.
 
 The lab uses `Qwen/Qwen3-1.7B-MLX-4bit` with MLX. Its 4-bit weights occupy about
 914 MB on disk. The smaller `mlx-community/Qwen3-0.6B-4bit` is a drop-in fallback
