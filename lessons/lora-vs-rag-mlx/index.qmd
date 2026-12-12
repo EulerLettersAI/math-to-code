@@ -18,7 +18,8 @@ Students can ask the assistant questions such as:
 - Why do we standardise features before training a model?
 
 The goal is not to design the Applied AI 301 course. The goal is to understand
-the difference between **RAG** and **LoRA**.
+the difference between **Retrieval-Augmented Generation (RAG)** and
+**Low-Rank Adaptation (LoRA)**.
 
 The lab uses `Qwen/Qwen3-1.7B-MLX-4bit` with MLX. Its 4-bit weights occupy about
 914 MB on disk. The smaller `mlx-community/Qwen3-0.6B-4bit` is a drop-in fallback
