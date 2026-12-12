@@ -204,6 +204,19 @@ section#setup {
   border-color: rgba(255, 255, 255, 0.14);
 }
 
+/* Darkly gives inline code a light background and only overrides it in
+   paragraphs, lists and tables. Match that dark style in headings too. */
+h1 code,
+h2 code,
+h3 code,
+h4 code,
+h5 code,
+h6 code {
+  background-color: #2e3440;
+  padding: 0.1em 0.3em;
+  font-size: 0.85em;
+}
+
 /* Home page: image-led navigation for the three Math to Code topics. */
 .topic-home {
   width: min(100%, 1500px);
