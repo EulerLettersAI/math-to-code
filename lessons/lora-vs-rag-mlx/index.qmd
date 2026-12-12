@@ -1,0 +1,221 @@
+---
+title: "LoRA vs RAG with MLX"
+description: "Build a local course assistant and use it to see the difference between LoRA and RAG."
+author: "Samer El Kababji"
+toc: false
+---
+
+In this lesson, we build a small AI assistant (chatbot) for a university course.
+
+The course is called **Applied AI 301**. It is fictional. We use a fictional
+course so that the examples cannot be mistaken for real university rules.
+
+Students can ask the assistant questions such as:
+
+- Where is the next class?
+- When is the project due?
+- Can I use a late-work token for a quiz?
+- Why do we standardise features before training a model?
+
+The goal is not to design the Applied AI 301 course. The goal is to understand
+the difference between **RAG** and **LoRA**.
+
+The lab uses `Qwen/Qwen3-1.7B-MLX-4bit` with MLX. Its 4-bit weights occupy about
+914 MB on disk. The smaller `mlx-community/Qwen3-0.6B-4bit` is a drop-in fallback
+for a more constrained laptop. Model quality, speed, and memory use still depend
+on the machine and prompt length.
+
+::: {.callout-note}
+MLX is the target backend for this version of the lesson. The lab is designed
+for an Apple-silicon Mac and Python 3.11 or newer. The conceptual notebook does
+not download a model; the lab's first model load requires an internet connection.
+:::
+
+::: {.lesson-grid}
+::: {.lesson-card}
+### [1. LoRA vs RAG: Mathematics and Decision Guide](1.0-lora-vs-rag-math.ipynb)
+
+Locate both methods in the LLM pipeline, derive the low-rank weight update and
+cosine-similarity retrieval rule, and implement both pieces with small MLX
+arrays.
+
+**Prerequisites:** matrix multiplication, rank, vectors, and cosine similarity.
+:::
+
+::: {.lesson-card}
+### [2. Build a Local Course Assistant with MLX](2.0-mlx-course-assistant.ipynb)
+
+Run the base model, add transparent RAG over a small course handbook, train a
+4-bit LoRA adapter for a three-part response style, and compare base, RAG, LoRA,
+and LoRA+RAG.
+
+**Prerequisites:** [Notebook 1](1.0-lora-vs-rag-math.ipynb) and an
+Apple-silicon Mac.
+:::
+:::
+
+## What are we building?
+
+We are building a chatbot for students taking Applied AI 301.
+
+The chatbot needs two different abilities.
+
+First, it must find information in the current course documents.
+
+Second, it should explain ideas in a consistent teaching style.
+
+These two abilities let us show the difference between RAG and LoRA.
+
+## What information does the course contain?
+
+A real course may have several documents:
+
+- a syllabus;
+- a weekly schedule;
+- assignment instructions;
+- university or course policies; and
+- slide decks or lecture notes.
+
+The small lab starts with one short course handbook. This keeps the code easy to
+inspect. More documents, including slide decks, can be added later.
+
+You can read or download the fictional
+[Applied AI 301 course handbook](data/course_handbook.md?download=1) used in the
+lab.
+
+The handbook contains facts such as:
+
+- the classroom number;
+- class and office-hour times;
+- project deadlines;
+- grading weights; and
+- late-work and AI-use policies.
+
+## Where do we put the course information?
+
+In this lab, the course handbook is stored as a local Markdown file.
+
+We do not type the whole handbook into every student prompt. We also do not use
+the handbook to train LoRA.
+
+The RAG pipeline does the following:
+
+1. Read the current course handbook.
+2. Split it into small sections.
+3. Store those sections in a searchable collection.
+4. Receive a question from a student.
+5. Find the sections that are most relevant to the question.
+6. Add only those sections to the prompt sent to the language model.
+
+For example, suppose a student asks:
+
+> When are the instructor's office hours?
+
+RAG finds the **Office hours** section. It adds that section to the prompt. The
+language model then writes the answer.
+
+The student does not need to upload the handbook with every question. The
+application loads the current handbook once and searches it for each question.
+
+In a larger system, an instructor or administrator would upload the new
+syllabus and slide decks at the start of the semester. The application would
+then rebuild its searchable collection.
+
+The lesson overview that you are reading is not part of that collection. It
+explains the exercise. The fictional course handbook is the document used by
+RAG.
+
+## Why do rooms and deadlines matter?
+
+Yes. The idea is that the course is offered again each semester.
+
+Some information may change each time. For example:
+
+- the classroom may change from C-301 to D-210;
+- the project may have a new deadline;
+- the instructor may change office hours; and
+- grading weights or policies may be revised.
+
+We should not train the language model again for every small change.
+
+Instead, RAG reads the documents for the **current semester**. If the room
+changes, we replace the old document with the new one. The assistant then reads
+the new room number when it answers.
+
+This is what RAG is for in the lesson. It gives the model current information at
+question time.
+
+## What does `HINT → PRINCIPLE → CHECK` mean?
+
+This is the chatbot's response style.
+
+It is **not** a required format for the slide decks.
+
+When a student asks a conceptual question, the assistant answers in three
+parts:
+
+- **HINT:** Give a small clue. Help the student start thinking.
+- **PRINCIPLE:** Explain the main mathematical or machine-learning idea.
+- **CHECK:** Give the student a short way to test their understanding.
+
+For example, a student may ask:
+
+> Why do we standardise features before gradient descent?
+
+The assistant may answer:
+
+> **HINT:** Compare a feature between 0 and 1 with one between 0 and 100,000.  
+> **PRINCIPLE:** Similar scales make the optimisation problem easier to solve.  
+> **CHECK:** Train once with raw features and once with standardised features.
+
+We use LoRA to teach this repeated response style. The style can stay the same
+across semesters. It does not depend on a room number or a deadline.
+
+This style is only a teaching example. A different application could use LoRA
+for a different stable behaviour. For example, it could teach the assistant to
+produce a fixed JSON format or use a particular tone.
+
+## What do we compare?
+
+The lab builds four versions of the assistant:
+
+| Version | Course documents | Learned response style | What we expect |
+|---|---:|---:|---|
+| Base model | No | No | It may give a general answer, but it does not know our fictional course facts. |
+| RAG | Yes | No | It can answer from the current handbook and cite the section. |
+| LoRA | No | Yes | It may follow the three-part style, but it still does not know the current room or deadline. |
+| LoRA + RAG | Yes | Yes | It can use current course facts and follow the teaching style. |
+
+This comparison gives the main lesson:
+
+- **RAG gives the model information.**
+- **LoRA changes how the model behaves.**
+- **LoRA and RAG can be used together.**
+
+## How would slide decks fit?
+
+Slide decks can become another source for RAG.
+
+For example, a slide deck may explain cross-entropy. The assistant can retrieve
+the relevant slide text before answering a student's question.
+
+If a new slide deck is uploaded next semester, we update the document
+collection. We do not need to retrain LoRA just to include the new slides.
+
+LoRA still controls the repeated answering behaviour. In our example, that
+behaviour is the `HINT → PRINCIPLE → CHECK` structure.
+
+## What is deliberately simplified
+
+The lab uses a simple bag-of-words retriever. Students can see how every score is
+calculated.
+
+A real system would normally use an embedding model, document chunks, metadata,
+and a vector index. The small example is designed to teach the main idea first.
+
+## References
+
+- Hu et al., [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
+- Lewis et al., [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
+- [MLX-LM LoRA documentation](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md)
+- [Qwen3 1.7B MLX 4-bit model card](https://huggingface.co/Qwen/Qwen3-1.7B-MLX-4bit)

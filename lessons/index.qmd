@@ -85,6 +85,15 @@ A four-part series from two-feature SVM margin geometry to a side-by-side compar
 
 **Prerequisites:** vectors, inner products, and basic Python.
 :::
+
+::: {.lesson-card}
+### [LoRA vs RAG with MLX](lora-vs-rag-mlx/)
+
+Understand where LoRA and retrieval-augmented generation intervene in an LLM,
+then compare them on one local course-assistant scenario using MLX.
+
+**Prerequisites:** matrix multiplication, cosine similarity, and basic Python.
+:::
 :::
 
 More lessons will be added as independent, downloadable notebooks.

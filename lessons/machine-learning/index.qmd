@@ -9,8 +9,8 @@ toc: false
 
 # Machine Learning
 
-Explore classification through support vector machines, margin geometry and
-classical and quantum kernels.
+Explore classical classifiers and modern language-model systems, always moving
+from the mathematics to executable code.
 
 ::: {.topic-lesson-grid}
 ::: {.topic-lesson-card}
@@ -18,6 +18,13 @@ classical and quantum kernels.
 
 A four-part progression from two-feature SVM geometry to a comparison of
 classical and quantum kernels.
+:::
+
+::: {.topic-lesson-card}
+### [LoRA vs RAG with MLX](../lora-vs-rag-mlx/)
+
+Separate learning from retrieval by building a local course assistant: LoRA
+teaches a stable response style, while RAG supplies changing course facts.
 :::
 :::
 

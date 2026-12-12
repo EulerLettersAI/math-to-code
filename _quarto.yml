@@ -5,6 +5,9 @@ project:
     - "lessons/**/*.ipynb"
     - "lessons/**/*.py"
     - "lessons/**/*.Rmd"
+    - "lessons/lora-vs-rag-mlx/data/**/*.jsonl"
+    - "lessons/lora-vs-rag-mlx/data/**/*.md"
+    - "lessons/lora-vs-rag-mlx/lora_config.yml"
     - requirements.txt
 
 website:
@@ -18,6 +21,19 @@ website:
     location: navbar
     type: overlay
   sidebar:
+    - id: lora-vs-rag-mlx
+      title: "LoRA vs RAG with MLX"
+      style: floating
+      collapse-level: 2
+      contents:
+        - text: "Lesson overview"
+          href: lessons/lora-vs-rag-mlx/index.qmd
+        - section: "Notebooks"
+          contents:
+            - text: "1. Mathematics and Decision Guide"
+              href: lessons/lora-vs-rag-mlx/1.0-lora-vs-rag-math.ipynb
+            - text: "2. Local MLX Course Assistant"
+              href: lessons/lora-vs-rag-mlx/2.0-mlx-course-assistant.ipynb
     - id: svm-classical-vs-quantum
       title: "SVM: Classical and Quantum Kernels"
       style: floating
