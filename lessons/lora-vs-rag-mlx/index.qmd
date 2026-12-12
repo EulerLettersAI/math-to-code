@@ -73,6 +73,23 @@ Second, it should explain ideas in a consistent teaching style.
 
 These two abilities let us show the difference between RAG and LoRA.
 
+### See the finished assistant
+
+The demo below shows what you will have built by the end of the lab.
+
+On the left, a student asks about a course fact. The RAG assistant searches the
+handbook, finds the right section, and answers with a citation.
+
+On the right, a student asks a conceptual question. The LoRA assistant reads no
+documents. It answers in the `HINT → PRINCIPLE → CHECK` style that it learned
+during training.
+
+{{< include _assistant-demo.md >}}
+
+Notice what each assistant does **not** do. The RAG assistant was never trained
+to use the three-part style. The LoRA assistant has never seen the handbook, so
+it cannot know the room number. Later in the lab, we combine the two.
+
 ## What information does the course contain?
 
 A real course may have several documents:

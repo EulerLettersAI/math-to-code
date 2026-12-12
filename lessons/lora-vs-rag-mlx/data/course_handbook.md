@@ -14,7 +14,7 @@ Building room C-301. The Thursday meeting becomes a supervised lab in weeks 4,
 
 ## Office hours
 
-Dr. Noor holds office hours on Mondays from 13:00 to 15:00 in Engineering
+Dr. Samer holds office hours on Mondays from 13:00 to 15:00 in Engineering
 Building room C-318. Teaching assistant Lina holds online office hours on
 Wednesdays from 17:00 to 18:00 through the course video link.
 
