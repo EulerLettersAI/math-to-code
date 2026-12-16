@@ -1,0 +1,37 @@
+---
+title: "Explaining Models: Dependence, Interaction, and Attribution"
+description: "Separate statistical dependence, structural interaction, and attribution interaction, first with two variables and then with real and synthetic data."
+author: "Samer El Kababji"
+toc: false
+---
+
+When a model explanation says that two features "interact", it is easy to
+assume that the features also interact in the real world. This series shows why
+that assumption can fail.
+
+We separate four ideas that are often mixed up:
+
+- **Statistical dependence**: the features move together in the data.
+- **Data-generating interaction**: in the true mechanism, the effect of one
+  feature depends on the other.
+- **Fitted-model structural interaction**: in the trained model, the effect of
+  one feature depends on the other.
+- **Attribution interaction**: an explanation method such as SHAP gives the two
+  features a joint contribution.
+
+These ideas can disagree. A model with no interaction can still receive a large
+attribution interaction, and a real interaction can be missed entirely by the
+model.
+
+::: {.lesson-grid}
+::: {.lesson-card}
+### [1. Three Levels of Interaction: A Two-Variable Example](1.0-three-levels-of-interaction.ipynb)
+
+Use two correlated features, $X_1$ and $X_2$, and one response, $Y$. Fit a
+simple model, derive marginal and conditional SHAP by hand, and see when the
+three levels of interaction agree and when they do not.
+
+**Prerequisites:** partial derivatives, covariance and correlation, and least
+squares.
+:::
+:::

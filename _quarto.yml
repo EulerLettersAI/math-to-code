@@ -34,6 +34,17 @@ website:
               href: lessons/lora-vs-rag-mlx/1.0-lora-vs-rag-math.ipynb
             - text: "2. Local MLX Course Assistant"
               href: lessons/lora-vs-rag-mlx/2.0-mlx-course-assistant.ipynb
+    - id: model-explainability-interactions
+      title: "Explaining Models: Dependence, Interaction, and Attribution"
+      style: floating
+      collapse-level: 2
+      contents:
+        - text: "Lesson overview"
+          href: lessons/model-explainability-interactions/index.qmd
+        - section: "Notebooks"
+          contents:
+            - text: "1. Three Levels of Interaction"
+              href: lessons/model-explainability-interactions/1.0-three-levels-of-interaction.ipynb
     - id: svm-classical-vs-quantum
       title: "SVM: Classical and Quantum Kernels"
       style: floating

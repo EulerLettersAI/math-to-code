@@ -26,6 +26,12 @@ classical and quantum kernels.
 Separate learning from retrieval by building a local course assistant: LoRA
 teaches a stable response style, while RAG supplies changing course facts.
 :::
+
+::: {.topic-lesson-card}
+### [Explaining Models: Dependence, Interaction, and Attribution](../model-explainability-interactions/)
+Separate statistical dependence, the interaction in a model, and the
+interaction reported by SHAP, starting from a two-variable example.
+:::
 :::
 
 ## Related series
