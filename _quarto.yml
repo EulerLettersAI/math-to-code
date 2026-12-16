@@ -45,6 +45,8 @@ website:
           contents:
             - text: "1. Three Levels of Interaction"
               href: lessons/model-explainability-interactions/1.0-three-levels-of-interaction.ipynb
+            - text: "2. Real and Synthetic Data"
+              href: lessons/model-explainability-interactions/2.0-real-and-synthetic-data.ipynb
     - id: svm-classical-vs-quantum
       title: "SVM: Classical and Quantum Kernels"
       style: floating

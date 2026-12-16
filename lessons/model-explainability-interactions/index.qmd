@@ -34,4 +34,14 @@ three levels of interaction agree and when they do not.
 **Prerequisites:** partial derivatives, covariance and correlation, and least
 squares.
 :::
+
+::: {.lesson-card}
+### [2. Three Levels of Interaction on Real and Synthetic Data](2.0-real-and-synthetic-data.ipynb)
+
+Repeat the analysis on the diabetes data, generate synthetic copies with
+IFCFill and SeqTrees, and check which levels of interaction the synthetic data
+preserves.
+
+**Prerequisites:** [Notebook 1](1.0-three-levels-of-interaction.ipynb).
+:::
 :::
