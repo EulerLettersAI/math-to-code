@@ -2,6 +2,7 @@
 title: "Point Estimation and Sampling Error"
 subtitle: "SD07 — Sampling Distributions and Inference"
 author: "Samer El Kababji"
+verified: true
 output:
   html_document:
     toc: true

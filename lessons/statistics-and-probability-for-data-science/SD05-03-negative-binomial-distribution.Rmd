@@ -2,6 +2,7 @@
 title: "The Negative Binomial Distribution"
 subtitle: "SD05 — Discrete Distributions"
 author: "Samer El Kababji"
+verified: true
 output:
   html_document:
     toc: true

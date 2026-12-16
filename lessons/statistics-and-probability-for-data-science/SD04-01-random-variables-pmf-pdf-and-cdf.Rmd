@@ -2,6 +2,7 @@
 title: "Random Variables, PMFs, PDFs, and CDFs"
 subtitle: "SD04 — Random Variables"
 author: "Samer El Kababji"
+verified: true
 output:
   html_document:
     toc: true

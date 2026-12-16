@@ -2,6 +2,7 @@
 title: "Comparing Variables with Plots"
 subtitle: "SD02 — Exploratory Data Analysis"
 author: "Samer El Kababji"
+verified: true
 output:
   html_document:
     toc: true

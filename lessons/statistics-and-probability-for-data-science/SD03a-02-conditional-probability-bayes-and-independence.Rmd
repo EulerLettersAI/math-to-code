@@ -2,6 +2,7 @@
 title: "Conditional Probability, Bayes' Theorem, and Independence"
 subtitle: "SD03a — Probabilities"
 author: "Samer El Kababji"
+verified: true
 output:
   html_document:
     toc: true

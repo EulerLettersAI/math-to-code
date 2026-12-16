@@ -2,6 +2,7 @@
 title: "Normal Distribution and Z-Scores"
 subtitle: "SD06 — Continuous Distributions"
 author: "Samer El Kababji"
+verified: true
 output:
   html_document:
     toc: true

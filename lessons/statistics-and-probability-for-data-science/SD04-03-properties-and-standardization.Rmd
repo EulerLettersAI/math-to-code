@@ -2,6 +2,7 @@
 title: "Properties of Expectation, Variance, and Standardization"
 subtitle: "SD04 — Random Variables"
 author: "Samer El Kababji"
+verified: true
 output:
   html_document:
     toc: true
