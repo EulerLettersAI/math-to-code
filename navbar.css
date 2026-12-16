@@ -217,6 +217,53 @@ h6 code {
   font-size: 0.85em;
 }
 
+/* Notebook verification status in the title block (see title-metadata.html).
+   Author, Verification and Published sit side by side. */
+#title-block-header.quarto-title-block.default .quarto-title-meta:has(.quarto-title-meta-verification) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.verification-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-weight: 600;
+}
+
+.verification-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25em;
+  height: 1.25em;
+  border: 2px solid currentColor;
+  border-radius: 0.25em;
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+.verification-status.is-verified {
+  color: #2ecc71;
+}
+
+.verification-status.is-verified .verification-box {
+  background-color: rgba(46, 204, 113, 0.15);
+}
+
+.verification-status.is-not-verified {
+  color: #ff5c5c;
+}
+
+.verification-status.is-not-verified .verification-box {
+  background-color: rgba(255, 92, 92, 0.15);
+}
+
+@media (max-width: 576px) {
+  #title-block-header.quarto-title-block.default .quarto-title-meta:has(.quarto-title-meta-verification) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Home page: image-led navigation for the three Math to Code topics. */
 .topic-home {
   width: min(100%, 1500px);

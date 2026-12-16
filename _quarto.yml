@@ -234,6 +234,10 @@ format:
     css:
       - navbar.css
       - topic-cards.css
+    template-partials:
+      - title-metadata.html
+    filters:
+      - verification.lua
     include-before-body: parent-header.html
     include-after-body: download-links.html
     toc: true
